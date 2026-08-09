@@ -131,11 +131,6 @@ Defined in `tailwind.config.ts`.
 (`font-sans`, body/nav/secondary text), loaded via `next/font/google`.
 
 ## Outstanding items
-
-- Two of the three team testimonial quotes are placeholder text pending
-  final copy — see `components/Team.tsx` and `components/TeamPreview.tsx`
-- Confirmed map coordinates for pixel-perfect pin placement (`MAP` in
-  `lib/site-data.ts` currently geocodes the street address)
 - A backend for the three application forms and the contact form (they
   currently submit via `mailto:` / client-side confirmation only) — wire
   to an API route, form service, or database once submission handling is
