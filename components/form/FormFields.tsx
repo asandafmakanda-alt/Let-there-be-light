@@ -169,13 +169,29 @@ export function CheckboxGroup({
   );
 }
 
-export function SubmitButton({ label }: { label: string }) {
+export function SubmitButton({
+  label,
+  pending = false,
+}: {
+  label: string;
+  pending?: boolean;
+}) {
   return (
     <button
       type="submit"
-      className="mt-4 bg-gold hover:opacity-90 text-forest font-semibold px-7 py-3 rounded-full transition-colors"
+      disabled={pending}
+      className="mt-4 bg-gold hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed text-forest font-semibold px-7 py-3 rounded-full transition-opacity"
     >
-      {label}
+      {pending ? "Submitting…" : label}
     </button>
+  );
+}
+
+export function FormErrorNote() {
+  return (
+    <p className="mt-3 text-sm text-forest/80 bg-gold/10 border border-gold/30 rounded-lg px-4 py-3">
+      Something went wrong sending this — please try again, or email us
+      directly if it keeps happening.
+    </p>
   );
 }

@@ -8,10 +8,14 @@ import {
   RadioGroup,
   CheckboxGroup,
   SubmitButton,
+  FormErrorNote,
 } from "@/components/form/FormFields";
+import { submitForm } from "@/lib/submit-form";
 
 export default function ApplyLandPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState(false);
 
   if (submitted) {
     return (
@@ -36,9 +40,17 @@ export default function ApplyLandPage() {
       subtitle="Prepare your community to bid, and commercially operate, agricultural land through the PLAS programme."
     >
       <form
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          setSubmitted(true);
+          setError(false);
+          setPending(true);
+          const result = await submitForm("apply-land", e.currentTarget);
+          setPending(false);
+          if (result.ok) {
+            setSubmitted(true);
+          } else {
+            setError(true);
+          }
         }}
       >
         <Fieldset legend="Section 1: Community Entity Profile">
@@ -106,7 +118,8 @@ export default function ApplyLandPage() {
           />
         </Fieldset>
 
-        <SubmitButton label="Submit application" />
+        <SubmitButton label="Submit application" pending={pending} />
+        {error && <FormErrorNote />}
       </form>
     </FormShell>
   );

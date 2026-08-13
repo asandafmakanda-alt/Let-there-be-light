@@ -2,12 +2,8 @@ import type { Metadata } from "next";
 import { ORG } from "@/lib/site-data";
 import MapEmbed from "@/components/MapEmbed";
 import ContactStrip from "@/components/ContactStrip";
-import {
-  FormShell,
-  TextField,
-  TextAreaField,
-  SubmitButton,
-} from "@/components/form/FormFields";
+import ContactForm from "@/components/ContactForm";
+import { FormShell } from "@/components/form/FormFields";
 
 export const metadata: Metadata = {
   title: "Contact | Let There Be Light",
@@ -21,14 +17,7 @@ export default function ContactPage() {
         title="We'd love to hear from you"
         subtitle="Questions about land reclamation, Vuka Retail, or partnering with us — reach out and our team will respond."
       >
-        <form action={`mailto:${ORG.infoEmail}`} method="post" encType="text/plain">
-          <div className="space-y-5">
-            <TextField id="name" label="Your name" required />
-            <TextField id="email" label="Email address" type="email" required />
-            <TextAreaField id="message" label="Message" required />
-          </div>
-          <SubmitButton label="Send message" />
-        </form>
+        <ContactForm />
       </FormShell>
 
       <ContactStrip />

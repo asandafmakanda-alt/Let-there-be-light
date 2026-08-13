@@ -131,16 +131,12 @@ Defined in `tailwind.config.ts`.
 (`font-sans`, body/nav/secondary text), loaded via `next/font/google`.
 
 ## Outstanding items
-- A backend for the three application forms and the contact form (they
-  currently submit via `mailto:` / client-side confirmation only) — wire
-  to an API route, form service, or database once submission handling is
-  decided
 - Payment integration for the Donate page's "Proceed to secure payment"
   step
 
 ## Contact details on file
 
-- Public email: info@ltbl.org
+- Public email: info@ltbl.org.za
 - Address: 138 Gordon Road, Durban, KZN 4000
 - Facebook: https://www.facebook.com/share/1849kM9g2W/
 

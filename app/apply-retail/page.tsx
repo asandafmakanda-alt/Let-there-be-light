@@ -7,10 +7,14 @@ import {
   TextField,
   RadioGroup,
   SubmitButton,
+  FormErrorNote,
 } from "@/components/form/FormFields";
+import { submitForm } from "@/lib/submit-form";
 
 export default function ApplyRetailPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState(false);
 
   if (submitted) {
     return (
@@ -35,9 +39,17 @@ export default function ApplyRetailPage() {
       subtitle="Please fill in this form to join our retail commonism network."
     >
       <form
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          setSubmitted(true);
+          setError(false);
+          setPending(true);
+          const result = await submitForm("apply-retail", e.currentTarget);
+          setPending(false);
+          if (result.ok) {
+            setSubmitted(true);
+          } else {
+            setError(true);
+          }
         }}
       >
         <Fieldset legend="Section 1: Personal Details">
@@ -105,7 +117,8 @@ export default function ApplyRetailPage() {
           />
         </Fieldset>
 
-        <SubmitButton label="Submit application" />
+        <SubmitButton label="Submit application" pending={pending} />
+        {error && <FormErrorNote />}
       </form>
     </FormShell>
   );

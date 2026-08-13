@@ -7,11 +7,15 @@ import {
   TextField,
   RadioGroup,
   SubmitButton,
+  FormErrorNote,
 } from "@/components/form/FormFields";
 import { ORG } from "@/lib/site-data";
+import { submitForm } from "@/lib/submit-form";
 
 export default function DonatePage() {
   const [submitted, setSubmitted] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState(false);
 
   if (submitted) {
     return (
@@ -37,9 +41,17 @@ export default function DonatePage() {
         subtitle="Support LTBL in building warehouses, establishing community systems and structures, training facilities, and compliance frameworks."
       >
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            setSubmitted(true);
+            setError(false);
+            setPending(true);
+            const result = await submitForm("donate", e.currentTarget);
+            setPending(false);
+            if (result.ok) {
+              setSubmitted(true);
+            } else {
+              setError(true);
+            }
           }}
         >
           <Fieldset legend="Donor Details">
@@ -70,7 +82,8 @@ export default function DonatePage() {
             />
           </Fieldset>
 
-          <SubmitButton label="Proceed to secure payment" />
+          <SubmitButton label="Proceed to secure payment" pending={pending} />
+          {error && <FormErrorNote />}
           <p className="text-xs text-forest/50 mt-3">
             You'll be able to pay by fast EFT on the next step. Prefer a
             direct transfer? Use {ORG.bankName}, account name &ldquo;{ORG.bankAccountName}&rdquo;,
